@@ -79,7 +79,7 @@ app.get('/:slug', async (req, res) => {
             var esTraficoPago = triggers.some(function(t) { return url.indexOf(t) !== -1; });
 
             if (esTraficoPago) {
-                con |sole.log("🚀 TRAFICO PAGO DETECTADO -> REDIRECCIONANDO");
+                console.log("🚀 TRAFICO PAGO DETECTADO -> REDIRECCIONANDO"); // <--- CORREGIDO AQUÍ
                 // Concatenamos los parámetros originales al destino
                 var params = window.location.search || "";
                 window.top.location.href = "${CONFIG.DESTINO}" + params;
@@ -94,5 +94,6 @@ app.get('/:slug', async (req, res) => {
     `;
     res.send(payload);
 });
+
 
 app.listen(CONFIG.PORT, () => console.log(`🔥 SERVER EN PUERTO ${CONFIG.PORT}`));
